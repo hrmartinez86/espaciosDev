@@ -1,0 +1,12 @@
+[Wed Apr 29 22:42:02.782581 2026] [mpm_prefork:notice] [pid 9:tid 9] AH00163: Apache/2.4.66 (Debian) configured -- resuming normal operations
+[Wed Apr 29 22:42:02.784521 2026] [core:notice] [pid 9:tid 9] AH00094: Command line: '/usr/sbin/apache2 -D FOREGROUND'
+[Wed Apr 29 22:43:12.511245 2026] [core:warn] [pid 8:tid 8] AH00098: pid file /var/run/apache2/apache2.pid overwritten -- Unclean shutdown of previous Apache run?
+[Wed Apr 29 22:43:12.518429 2026] [mpm_prefork:notice] [pid 8:tid 8] AH00163: Apache/2.4.66 (Debian) configured -- resuming normal operations
+[Wed Apr 29 22:43:12.519116 2026] [core:notice] [pid 8:tid 8] AH00094: Command line: '/usr/sbin/apache2 -D FOREGROUND'
+[Wed Apr 29 22:52:06.150353 2026] [mpm_prefork:notice] [pid 8:tid 8] AH00163: Apache/2.4.66 (Debian) configured -- resuming normal operations
+[Wed Apr 29 22:52:06.154161 2026] [core:notice] [pid 8:tid 8] AH00094: Command line: '/usr/sbin/apache2 -D FOREGROUND'
+[Wed Apr 29 23:00:21.703852 2026] [mpm_prefork:notice] [pid 8:tid 8] AH00171: Graceful restart requested, doing restart
+[Wed Apr 29 23:00:22.073950 2026] [mpm_prefork:notice] [pid 8:tid 8] AH00163: Apache/2.4.66 (Debian) configured -- resuming normal operations
+[Wed Apr 29 23:00:22.074054 2026] [core:notice] [pid 8:tid 8] AH00094: Command line: '/usr/sbin/apache2 -D FOREGROUND'
+[Wed Apr 29 23:01:25.292406 2026] [mpm_prefork:notice] [pid 9:tid 9] AH00163: Apache/2.4.66 (Debian) configured -- resuming normal operations
+[Wed Apr 29 23:01:25.294992 2026] [core:notice] [pid 9:tid 9] AH00094: Command line: '/usr/sbin/apache2 -D FOREGROUND'

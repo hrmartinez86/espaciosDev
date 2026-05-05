@@ -1,0 +1,12 @@
+[29-Apr-2026 17:00:22 America/Mexico_City] PHP Warning:  include_once(/var/www/vhosts/e-spacios.com/httpdocs1/core/pay_core.php): failed to open stream: No such file or directory in /var/www/html/httpdocs1/index.php on line 32
+[29-Apr-2026 17:00:22 America/Mexico_City] PHP Warning:  include_once(): Failed opening '/var/www/vhosts/e-spacios.com/httpdocs1/core/pay_core.php' for inclusion (include_path='.:/usr/share/php') in /var/www/html/httpdocs1/index.php on line 32
+[29-Apr-2026 17:00:22 America/Mexico_City] PHP Notice:  Undefined index: vr in /var/www/html/httpdocs1/index.php on line 34
+[29-Apr-2026 17:00:22 America/Mexico_City] PHP Fatal error:  Call to a member function getDocument() on null in /var/www/html/httpdocs1/index.php on line 44
+[29-Apr-2026 17:00:23 America/Mexico_City] PHP Warning:  include_once(/var/www/vhosts/e-spacios.com/httpdocs1/core/pay_core.php): failed to open stream: No such file or directory in /var/www/html/httpdocs1/index.php on line 32
+[29-Apr-2026 17:00:23 America/Mexico_City] PHP Warning:  include_once(): Failed opening '/var/www/vhosts/e-spacios.com/httpdocs1/core/pay_core.php' for inclusion (include_path='.:/usr/share/php') in /var/www/html/httpdocs1/index.php on line 32
+[29-Apr-2026 17:00:23 America/Mexico_City] PHP Notice:  Undefined index: vr in /var/www/html/httpdocs1/index.php on line 34
+[29-Apr-2026 17:00:23 America/Mexico_City] PHP Fatal error:  Call to a member function getDocument() on null in /var/www/html/httpdocs1/index.php on line 44
+[29-Apr-2026 17:00:53 America/Mexico_City] PHP Warning:  include_once(/var/www/vhosts/e-spacios.com/httpdocs1/core/pay_core.php): failed to open stream: No such file or directory in /var/www/html/httpdocs1/index.php on line 32
+[29-Apr-2026 17:00:53 America/Mexico_City] PHP Warning:  include_once(): Failed opening '/var/www/vhosts/e-spacios.com/httpdocs1/core/pay_core.php' for inclusion (include_path='.:/usr/share/php') in /var/www/html/httpdocs1/index.php on line 32
+[29-Apr-2026 17:00:53 America/Mexico_City] PHP Notice:  Undefined index: vr in /var/www/html/httpdocs1/index.php on line 34
+[29-Apr-2026 17:00:53 America/Mexico_City] PHP Fatal error:  Call to a member function getDocument() on null in /var/www/html/httpdocs1/index.php on line 44

@@ -1,0 +1,144 @@
+# =============================================================================
+# docker-compose.yml — Full e-spacios local dev environment
+# =============================================================================
+#
+# Spins up:
+#   - php-apache    : PHP 5.4.39 + Apache, codebase mounted at /var/www/html
+#   - mysql         : MySQL 5.6 (matches production version closely)
+#   - phpmyadmin    : Web UI for the database (since Plesk's is broken)
+#   - mailhog       : Catches outbound emails so dev doesn't spam real inboxes
+#
+# Usage:
+#   1. Drop your e-spacios codebase into ./codebase/ (or symlink it)
+#   2. Drop your DB dump as ./mysql-init/00-restore.sql
+#   3. Run: docker-compose up -d
+#   4. Open: http://localhost:8080  (the site)
+#           http://localhost:8081  (phpMyAdmin)
+#           http://localhost:8025  (MailHog inbox)
+#
+# Stop:    docker-compose down
+# Reset:   docker-compose down -v   (also drops DB volume — full reset)
+# =============================================================================
+
+version: '3.8'
+
+services:
+
+  # ---------------------------------------------------------------------------
+  # PHP 5.4 + Apache — runs the e-spacios codebase
+  # ---------------------------------------------------------------------------
+  php-apache:
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: espacios-php
+    restart: unless-stopped
+    ports:
+      - "7080:80"
+    volumes:
+      - ./codebase:/var/www/vhosts/e-spacios.com:rw
+      # Optional: persist Apache logs to host so you can tail them
+      - ./logs/apache:/var/log/apache2:rw
+    environment:
+      # Override the production DB connection details inside the container
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: espacios_root
+      DB_PASS: localdevpassword
+      DB_NAME: espacios_espacios2
+      # Tell PHP scripts they're in dev mode (your code can check this)
+      ESPACIOS_ENV: development
+      # SMTP routes through MailHog (no real emails sent)
+      SMTP_HOST: mailhog
+      SMTP_PORT: 1025
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - espacios-net
+
+  # ---------------------------------------------------------------------------
+  # MySQL 5.6 — close to production version (production is older but compatible)
+  # ---------------------------------------------------------------------------
+  mysql:
+    platform: linux/amd64
+    image: mysql:5.6
+    container_name: espacios-mysql
+    restart: unless-stopped
+    ports:
+      # Expose MySQL on host port 3307 so your engineer can connect via Sequel Pro
+      # / TablePlus / MySQL Workbench from outside Docker
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: rootlocalpass
+      MYSQL_DATABASE: espacios_espacios2
+      MYSQL_USER: espacios_root
+      MYSQL_PASSWORD: localdevpassword
+    volumes:
+      # Persist DB data between docker-compose down/up
+      - mysql-data:/var/lib/mysql
+      # SQL files in mysql-init/ run automatically on first boot.
+      # Drop your production DB dump here as ./mysql-init/00-restore.sql
+      - ./mysql-init:/docker-entrypoint-initdb.d:ro
+    command:
+      # Use older auth plugin so PHP 5.4's mysql/mysqli libs can connect
+      - --default-authentication-plugin=mysql_native_password
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      # Allow large DB dumps to import without errors
+      - --max_allowed_packet=512M
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-prootlocalpass"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - espacios-net
+
+  # ---------------------------------------------------------------------------
+  # phpMyAdmin — web UI for the database
+  # (your engineer needs this since the Plesk one isn't registered)
+  # ---------------------------------------------------------------------------
+  phpmyadmin:
+    platform: linux/amd64
+    image: phpmyadmin:5
+    container_name: espacios-phpmyadmin
+    restart: unless-stopped
+    ports:
+      - "7081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: espacios_root
+      PMA_PASSWORD: localdevpassword
+      UPLOAD_LIMIT: 512M
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - espacios-net
+
+  # ---------------------------------------------------------------------------
+  # MailHog — catches all outbound email so dev mode doesn't spam real users
+  # ---------------------------------------------------------------------------
+  mailhog:
+    platform: linux/amd64
+    image: mailhog/mailhog:latest
+    container_name: espacios-mailhog
+    restart: unless-stopped
+    ports:
+      - "1025:1025"  # SMTP port
+      - "8025:8025"  # Web UI to view caught emails
+    networks:
+      - espacios-net
+
+# -----------------------------------------------------------------------------
+
+volumes:
+  mysql-data:
+    driver: local
+
+networks:
+  espacios-net:
+    driver: bridge
