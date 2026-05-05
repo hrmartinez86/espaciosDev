@@ -1,1 +1,12 @@
 .DS_Store
+
+# Raw SQL dumps — never commit (can be hundreds of MB)
+mysql-init/*.sql
+
+# Compressed dumps are OK to commit IF they stay under GitHub's 100 MB limit.
+# Comment the next line out once you've verified the .gz is small enough.
+# mysql-init/*.sql.gz
+
+# Runtime artifacts
+logs/apache/
+codebase/
